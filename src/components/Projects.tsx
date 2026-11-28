@@ -48,6 +48,17 @@ export default function Projects() {
                 </ReadMore>
               </div>
 
+              <div className="flex flex-wrap gap-x-5">
+              {'paper' in project && project.paper && (
+                <a
+                  href={project.paper}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 mt-2 text-sm font-medium text-accent hover:text-accent-hi transition-colors"
+                >
+                  Read the paper ↗
+                </a>
+              )}
               {'link' in project && project.link && (
                 <a
                   href={project.link}
@@ -58,6 +69,7 @@ export default function Projects() {
                   View on GitHub ↗
                 </a>
               )}
+              </div>
 
               <div className="flex flex-wrap gap-1.5 mt-4">
                 {project.stack.map((tech) => (

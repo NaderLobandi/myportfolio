@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | Nader Lobandi",
   },
   description:
-    "Nader Lobandi (naderlobandi) — ML Engineer and PhD Researcher at the University of Denver. Deep learning, computer vision, and production AI systems. 4+ years industry experience, 4 IEEE publications.",
+    "Nader Lobandi (naderlobandi) — ML Engineer and PhD Researcher at the University of Denver. Deep learning, computer vision, and production AI systems. 4+ years industry experience, 4 peer-reviewed publications and 2 arXiv preprints.",
   keywords: [
     "Nader Lobandi",
     "naderlobandi",
@@ -124,7 +124,7 @@ const jsonLd = {
       },
       jobTitle: "ML Engineer and PhD Researcher",
       description:
-        "Nader Lobandi is an ML Engineer and PhD Researcher at the University of Denver specializing in deep learning, computer vision, and production AI systems. Author of 4 peer-reviewed IEEE publications.",
+        "Nader Lobandi is an ML Engineer and PhD Researcher at the University of Denver specializing in deep learning, computer vision, and production AI systems. Author of 4 peer-reviewed publications and 2 arXiv preprints.",
       hasOccupation: [
         { "@type": "Occupation", name: "Machine Learning Engineer" },
         { "@type": "Occupation", name: "PhD Researcher" },
@@ -192,7 +192,7 @@ const jsonLd = {
       url: BASE_URL,
       name: "Nader Lobandi — ML Engineer & PhD Researcher",
       description:
-        "Nader Lobandi (naderlobandi) — ML Engineer and PhD Researcher at the University of Denver. Deep learning, computer vision, production AI systems. 4 IEEE publications.",
+        "Nader Lobandi (naderlobandi) — ML Engineer and PhD Researcher at the University of Denver. Deep learning, computer vision, production AI systems. 4 peer-reviewed publications and 2 arXiv preprints.",
       isPartOf: { "@id": `${BASE_URL}/#website` },
       about: { "@id": `${BASE_URL}/#person` },
       mainEntity: { "@id": `${BASE_URL}/#person` },

@@ -7,13 +7,28 @@ type Publication = {
   authors: string
   venue: string
   year: number
-  doi: string
+  doi?: string
+  arxiv?: string
   url?: string
-  type: 'journal' | 'conference'
+  type: PubType
 }
 
-const typeColor = { journal: '#22c55e', conference: '#3b82f6' }
-const typeLabel = { journal: 'Journal', conference: 'Conference' }
+type PubType = 'preprint' | 'journal' | 'conference'
+
+const typeColor: Record<PubType, string> = { preprint: '#f97316', journal: '#22c55e', conference: '#3b82f6' }
+const typeLabel: Record<PubType, string> = { preprint: 'Preprint', journal: 'Journal', conference: 'Conference' }
+
+/** Preprints first (newest work), then the peer-reviewed record. */
+const GROUPS: { title: string; match: (p: Publication) => boolean }[] = [
+  { title: 'Preprints', match: (p) => p.type === 'preprint' },
+  { title: 'Peer-reviewed', match: (p) => p.type !== 'preprint' },
+]
+
+/** arXiv id or DOI, as both the visible identifier and the link target. */
+function identifier(pub: Publication): { label: string; href: string } {
+  if (pub.arxiv) return { label: `arXiv:${pub.arxiv}`, href: pub.url ?? `https://arxiv.org/abs/${pub.arxiv}` }
+  return { label: `doi:${pub.doi}`, href: pub.url ?? `https://doi.org/${pub.doi}` }
+}
 
 function Authors({ text }: { text: string }) {
   const parts = text.split(/(N\. Lobandi)/)
@@ -34,24 +49,34 @@ function Authors({ text }: { text: string }) {
 
 export default function Publications() {
   const pubs = content.publications as unknown as Publication[]
+  const preprintCount = pubs.filter((p) => p.type === 'preprint').length
+  const reviewedCount = pubs.length - preprintCount
 
   return (
     <section id="publications" className="bg-surface py-12 md:py-16 px-6 border-t border-edge-subtle scroll-mt-20">
       <div className="max-w-6xl mx-auto">
 
         <SectionHeading
-          eyebrow="Peer reviewed"
+          eyebrow="Research output"
           title="Publications"
-          note="4 papers · IEEE · Biosensors & Bioelectronics · AIP Publishing"
+          note={`${reviewedCount} peer-reviewed papers in IEEE, Elsevier and AIP Publishing venues, plus ${preprintCount} recent arXiv preprints.`}
         />
 
+        {GROUPS.map((group) => {
+          const items = pubs.filter(group.match)
+          if (items.length === 0) return null
+          return (
+        <div key={group.title} className="mb-10 last:mb-0">
+          <h3 className="text-fg text-lg font-semibold mb-4">
+            {group.title} <span className="text-fg-subtle font-normal">({items.length})</span>
+          </h3>
         <div className="space-y-4">
-          {pubs.map((pub, i) => {
+          {items.map((pub, i) => {
             const color = typeColor[pub.type]
-            const href = pub.url ?? `https://doi.org/${pub.doi}`
+            const { label: idLabel, href } = identifier(pub)
             return (
               <article
-                key={i}
+                key={pub.title}
                 data-reveal="up"
                 style={{ '--reveal-delay': `${i * 80}ms` } as React.CSSProperties}
                 className="card group flex gap-5 rounded-2xl p-6"
@@ -96,9 +121,9 @@ export default function Publications() {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-[10px] text-fg-faint hover:text-accent transition-colors"
+                      className="font-mono text-xs text-fg-subtle hover:text-accent transition-colors"
                     >
-                      doi:{pub.doi}
+                      {idLabel}
                     </a>
                   </div>
                 </div>
@@ -106,6 +131,9 @@ export default function Publications() {
             )
           })}
         </div>
+        </div>
+          )
+        })}
 
         {/* Scholar link */}
         <div

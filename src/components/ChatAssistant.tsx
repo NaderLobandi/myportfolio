@@ -14,6 +14,7 @@ const AVATAR_SRC = '/ChatbotLogo.png'
 
 export default function ChatAssistant() {
   const [open, setOpen] = useState(false)
+  const [expanded, setExpanded] = useState(false)
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
@@ -41,6 +42,14 @@ export default function ChatAssistant() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
+
+  // Expanded mode starts at sm (640px): below that the compact panel already
+  // fills the screen, so the toggle is hidden and every expanded class is
+  // sm-prefixed. Phones keep the compact panel regardless of state.
+  const textSize = expanded ? 'text-sm sm:text-base' : 'text-sm'
+  const panelSize = expanded
+    ? 'bottom-24 right-6 w-[350px] h-[500px] sm:bottom-auto sm:right-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[min(760px,calc(100vw-3rem))] sm:h-[min(80dvh,780px)]'
+    : 'bottom-24 right-6 w-[350px] h-[500px]'
 
   async function sendMessage() {
     const trimmed = input.trim()
@@ -134,8 +143,7 @@ export default function ChatAssistant() {
       {open && (
         <div
           ref={panelRef}
-          className="fixed bottom-24 right-6 z-50 flex flex-col rounded-2xl overflow-hidden shadow-2xl border border-edge bg-card"
-          style={{ width: 350, height: 500 }}
+          className={`fixed z-50 flex flex-col rounded-2xl overflow-hidden shadow-2xl border border-edge bg-card max-w-[calc(100vw-3rem)] max-h-[calc(100dvh-7.5rem)] ${panelSize}`}
         >
           {/* Header */}
           <div className="flex items-center justify-between gap-3 px-4 py-3 bg-[#efefef] dark:bg-[#181818] border-b border-edge flex-shrink-0">
@@ -150,25 +158,43 @@ export default function ChatAssistant() {
                 />
               </div>
               <div>
-                <p className="text-fg text-sm font-semibold leading-tight">
+                <p className={`text-fg font-semibold leading-tight ${textSize}`}>
                   Nader&apos;s Digital Twin <span className="text-accent text-[10px] font-mono">AI</span>
                 </p>
                 <p className="text-fg-subtle text-[10px]">Ask about Nader</p>
               </div>
             </div>
-            <button
-              onClick={() => setOpen(false)}
-              aria-label="Close chat"
-              className="text-fg-subtle hover:text-fg-muted transition-colors text-xl leading-none pb-0.5"
-            >
-              ×
-            </button>
+            <div className="flex items-center gap-1">
+              {/* From 640px up: a bigger, centered window with larger text */}
+              <button
+                onClick={() => setExpanded((v) => !v)}
+                aria-label={expanded ? 'Shrink chat' : 'Expand chat'}
+                aria-pressed={expanded}
+                title={expanded ? 'Shrink' : 'Expand'}
+                className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-subtle hover:text-fg hover:bg-overlay transition-colors"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  {expanded ? (
+                    <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
+                  ) : (
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  )}
+                </svg>
+              </button>
+              <button
+                onClick={() => setOpen(false)}
+                aria-label="Close chat"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-subtle hover:text-fg hover:bg-overlay transition-colors text-xl leading-none"
+              >
+                ×
+              </button>
+            </div>
           </div>
 
           {/* Messages */}
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 scroll-smooth">
             {messages.length === 0 && (
-              <p className="text-fg-subtle text-sm text-center mt-10 leading-relaxed">
+              <p className={`text-fg-subtle text-center mt-10 leading-relaxed ${textSize}`}>
                 Ask about Nader&apos;s research,<br />experience, or projects.
               </p>
             )}
@@ -179,7 +205,7 @@ export default function ChatAssistant() {
                 className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
-                  className={`max-w-[82%] text-sm leading-relaxed px-3.5 py-2.5 rounded-2xl ${
+                  className={`max-w-[82%] leading-relaxed px-3.5 py-2.5 rounded-2xl ${textSize} ${
                     msg.role === 'user'
                       ? 'bg-accent text-white rounded-tr-sm'
                       : 'bg-[#ebebeb] dark:bg-[#1e1e1e] text-fg-muted rounded-tl-sm'
@@ -193,7 +219,7 @@ export default function ChatAssistant() {
                         em: ({ children }) => <em className="italic">{children}</em>,
                         ul: ({ children }) => <ul className="list-disc list-inside space-y-0.5 mt-1">{children}</ul>,
                         ol: ({ children }) => <ol className="list-decimal list-inside space-y-0.5 mt-1">{children}</ol>,
-                        li: ({ children }) => <li className="text-sm">{children}</li>,
+                        li: ({ children }) => <li>{children}</li>,
                         code: ({ children }) => <code className="bg-black/10 dark:bg-black/30 rounded px-1 py-0.5 text-xs font-mono text-accent">{children}</code>,
                       }}
                     >
@@ -243,7 +269,7 @@ export default function ChatAssistant() {
                   placeholder="Type a message…"
                   rows={1}
                   disabled={loading}
-                  className="w-full resize-none bg-surface text-fg text-sm placeholder-fg-faint rounded-xl px-3.5 pt-2.5 pb-6 border border-edge outline-none focus:border-accent/40 transition-colors disabled:opacity-50 overflow-hidden"
+                  className={`w-full resize-none bg-surface text-fg placeholder-fg-faint rounded-xl px-3.5 pt-2.5 pb-6 border border-edge outline-none focus:border-accent/40 transition-colors disabled:opacity-50 overflow-hidden ${textSize}`}
                 />
                 <span
                   className={`absolute bottom-2 right-3 text-[10px] pointer-events-none transition-colors ${

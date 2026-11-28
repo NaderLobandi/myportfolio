@@ -6,7 +6,7 @@
     "company": "University of Denver",
     "educationLine": "PhD CS, University of Denver · M.S. Data Science, Northeastern · B.S. EE, Sharif",
     "profileImage": "/profile.jpg",
-    "pitch": "I build efficient multimodal models that run on real hardware: compression and quantization for on-device inference, embodied perception and speech for social robots. 4+ years shipping production ML and four peer-reviewed publications.",
+    "pitch": "I build efficient multimodal models that run on real hardware: compression and quantization for on-device inference, embodied perception and speech for social robots. 4+ years shipping production ML, four peer-reviewed publications and two recent arXiv preprints.",
     "contact": {
       "email": "naderlobandi11@gmail.com",
       "phone": "+1 (747) 270-4363",
@@ -91,6 +91,26 @@
     }
   ],
   "publications": [
+    {
+      "title": "BEARING: Who Is Talking to Whom? Grounding Acoustic Direction in Vision for Online Multi-Party Conversation",
+      "authors": "N. Lobandi, L. Chileshe, M. M. Hosseini, M. H. Mahoor",
+      "venue": "arXiv preprint",
+      "logo": "/logos/arxiv.png",
+      "year": 2026,
+      "arxiv": "2611.31735",
+      "url": "https://arxiv.org/abs/2611.31735",
+      "type": "preprint"
+    },
+    {
+      "title": "E-Waste-Bench: A Large-Scale Benchmark for Visual Triage of Data-Center Hardware",
+      "authors": "N. Lobandi, M. M. Hosseini, L. Chileshe, M. H. Mahoor",
+      "venue": "arXiv preprint",
+      "logo": "/logos/arxiv.png",
+      "year": 2026,
+      "arxiv": "2611.31703",
+      "url": "https://arxiv.org/abs/2611.31703",
+      "type": "preprint"
+    },
     {
       "title": "Real-Time Detection of D-Glucose Molecules in Exhaled Aerosols Using a Biochemical Sensor for Breathalyzer Applications",
       "authors": "P. Sadeghi, N. Lobandi, R. Alshawabkeh, A. Rui, W. Sun, J. Chen",
@@ -203,10 +223,11 @@
   "projects": [
     {
       "name": "E-Waste Benchmark Dataset for Data Centers",
-      "tldr": "A benchmark dataset for spotting recoverable hardware in data centers, built from 1.5M+ images scraped by AI agents.",
+      "tldr": "E-Waste-Bench: 328K annotated photos of data-center hardware for visual triage, curated from 1.5M+ images scraped by AI agents.",
       "figure": "ewaste-dataset",
+      "paper": "https://arxiv.org/abs/2611.31703",
       "tag": "PhD Research",
-      "description": "Building a large-scale benchmark dataset for hardware e-waste detection and recovery in data centers. Scraped more than 1.5 million images with agent-driven web scraping pipelines, and am using it to train efficient vision models for identifying recoverable hardware.",
+      "description": "A large-scale benchmark for visual triage of retired data-center hardware. Agent-driven scraping pipelines collected more than 1.5 million images; after deduplication and curation, 328K photographs are annotated across 24 classes for granularity, condition and printed part numbers, and used to train efficient vision models that identify recoverable hardware.",
       "stack": ["Python", "AI Agents", "Web Scraping", "Computer Vision", "Dataset Curation"]
     },
     {
@@ -221,6 +242,7 @@
       "name": "Embodied Multiparty AI",
       "tldr": "Lets a social robot tell who is speaking and who is being addressed by fusing microphone-array direction with camera video.",
       "figure": "multiparty",
+      "paper": "https://arxiv.org/abs/2611.31735",
       "tag": "PhD Research",
       "description": "Multiparty perception for a social robot. Fuses microphone-array direction of arrival into camera video to resolve who is speaking and who is being addressed in group conversation, with a geometry-grounded benchmark for evaluation.",
       "stack": ["Python", "Computer Vision", "Audio-Visual Fusion", "Microphone Arrays", "Social Robotics"]
@@ -314,7 +336,7 @@
   },
   "meta": {
     "siteTitle": "Nader Lobandi — PhD Researcher & Machine Learning Engineer",
-    "siteDescription": "Portfolio of Nader Lobandi, a PhD researcher at the University of Denver working on multimodal deep learning, computer vision, and efficient on-device models, with 4+ years of production ML experience and 4 peer-reviewed publications.",
+    "siteDescription": "Portfolio of Nader Lobandi, a PhD researcher at the University of Denver working on multimodal deep learning, computer vision, and efficient on-device models, with 4+ years of production ML experience, 4 peer-reviewed publications and 2 arXiv preprints.",
     "tagline": "PhD researcher building deep learning systems that ship."
   },
   "phd": {

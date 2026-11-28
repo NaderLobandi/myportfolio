@@ -3,7 +3,7 @@ import Publications from '@/components/Publications'
 
 export const metadata: Metadata = {
   title: 'Publications',
-  description: 'Peer-reviewed publications in IEEE Sensors Letters, Biosensors and Bioelectronics, IEEE CICC, and Journal of Applied Physics.',
+  description: 'Recent arXiv preprints on multi-party conversation and data-center hardware triage, and peer-reviewed publications in IEEE Sensors Letters, Biosensors and Bioelectronics, IEEE CICC, and Journal of Applied Physics.',
   alternates: { canonical: '/publications' },
 }
 

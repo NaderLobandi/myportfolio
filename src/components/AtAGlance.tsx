@@ -56,7 +56,10 @@ function Row({ title, sub, date, logo }: { title: string; sub: string; date: str
 
 export default function AtAGlance() {
   const { experience, education, publications, projects } = content
-  const publisherLogos = [...new Set(publications.map(logoOf))]
+  const reviewed = publications.filter((p) => p.type !== 'preprint')
+  const preprintCount = publications.length - reviewed.length
+  // One tile per publisher, peer-reviewed venues first; filter() drops entries without a logo
+  const publisherLogos = [...new Set([...reviewed, ...publications].map(logoOf).filter((l): l is string => Boolean(l)))]
 
   return (
     <>
@@ -98,15 +101,16 @@ export default function AtAGlance() {
 
             <Panel title="Publications" href="/publications" linkLabel="Details">
               {/* One row, so this card plus Education matches Experience's height */}
-              <div className="flex items-center gap-3 pt-3">
+              {/* Phones: logos above the text, so the count never wraps mid-phrase */}
+              <div className="flex flex-col gap-3 pt-3 sm:flex-row sm:items-center">
                 <div className="flex shrink-0 gap-1.5">
                   {publisherLogos.map((logo) => <OrgLogo key={logo} src={logo} name="Publisher" size={40} />)}
                 </div>
                 <span className="min-w-0">
                   <span className="block text-fg text-[15px] md:text-base font-medium leading-snug">
-                    {publications.length} peer-reviewed papers
+                    {reviewed.length} peer-reviewed · {preprintCount} preprints
                   </span>
-                  <span className="block text-fg-subtle text-sm mt-0.5 truncate">IEEE, Elsevier and AIP Publishing</span>
+                  <span className="block text-fg-subtle text-sm mt-0.5 truncate">IEEE, Elsevier, AIP Publishing and arXiv</span>
                 </span>
               </div>
             </Panel>

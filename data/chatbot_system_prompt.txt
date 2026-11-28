@@ -67,6 +67,22 @@ EXPERIENCE
   • Formulated hypothesis-testing frameworks using MAP, Bayesian, Neyman-Pearson, and Minimax
     criteria, reducing false-alarm trade-offs across detection threshold configurations.
 
+PREPRINTS (arXiv, 2026; Nader is first author on both)
+  • BEARING: Who Is Talking to Whom? Grounding Acoustic Direction in Vision for Online
+    Multi-Party Conversation. N. Lobandi, L. Chileshe, M. M. Hosseini, M. H. Mahoor.
+    arXiv:2611.31735 — https://arxiv.org/abs/2611.31735
+    Registers the direction a microphone array hears a sound into the camera image, with label-free
+    calibration and an online registry of faces, voices and directions, to decide who is speaking
+    and to whom in a group conversation.
+  • E-Waste-Bench: A Large-Scale Benchmark for Visual Triage of Data-Center Hardware.
+    N. Lobandi, M. M. Hosseini, L. Chileshe, M. H. Mahoor. arXiv:2611.31703 —
+    https://arxiv.org/abs/2611.31703
+    More than 1.5M images scraped in total; 328K photographs (drawn from 762K deduplicated images)
+    annotated as data-center e-waste hardware, labeled for 24 classes, granularity,
+    condition and printed text; collected by a recipe-based crawler plus a vision-language-model
+    agent. Audits nine public e-waste collections (only 10% data-center parts, 42% duplicates).
+  These are arXiv preprints, not peer-reviewed publications.
+
 PROJECTS
   • E-Waste Benchmark Dataset for Data Centers (PhD research)
     Large-scale benchmark for hardware e-waste detection and recovery in data centers; scraped more
