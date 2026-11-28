@@ -16,11 +16,11 @@ type Publication = {
 type PubType = 'preprint' | 'journal' | 'conference'
 
 const typeColor: Record<PubType, string> = { preprint: '#f97316', journal: '#22c55e', conference: '#3b82f6' }
-const typeLabel: Record<PubType, string> = { preprint: 'Preprint', journal: 'Journal', conference: 'Conference' }
+const typeLabel: Record<PubType, string> = { preprint: 'arXiv', journal: 'Journal', conference: 'Conference' }
 
 /** Preprints first (newest work), then the peer-reviewed record. */
 const GROUPS: { title: string; match: (p: Publication) => boolean }[] = [
-  { title: 'Preprints', match: (p) => p.type === 'preprint' },
+  { title: 'arXiv', match: (p) => p.type === 'preprint' },
   { title: 'Peer-reviewed', match: (p) => p.type !== 'preprint' },
 ]
 
@@ -59,7 +59,7 @@ export default function Publications() {
         <SectionHeading
           eyebrow="Research output"
           title="Publications"
-          note={`${reviewedCount} peer-reviewed papers in IEEE, Elsevier and AIP Publishing venues, plus ${preprintCount} recent arXiv preprints.`}
+          note={`${reviewedCount} peer-reviewed papers in IEEE, Elsevier and AIP Publishing venues, plus ${preprintCount} recent papers on arXiv.`}
         />
 
         {GROUPS.map((group) => {

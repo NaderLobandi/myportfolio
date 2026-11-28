@@ -92,16 +92,6 @@
   ],
   "publications": [
     {
-      "title": "BEARING: Who Is Talking to Whom? Grounding Acoustic Direction in Vision for Online Multi-Party Conversation",
-      "authors": "N. Lobandi, L. Chileshe, M. M. Hosseini, M. H. Mahoor",
-      "venue": "arXiv preprint",
-      "logo": "/logos/arxiv.png",
-      "year": 2026,
-      "arxiv": "2611.31735",
-      "url": "https://arxiv.org/abs/2611.31735",
-      "type": "preprint"
-    },
-    {
       "title": "E-Waste-Bench: A Large-Scale Benchmark for Visual Triage of Data-Center Hardware",
       "authors": "N. Lobandi, M. M. Hosseini, L. Chileshe, M. H. Mahoor",
       "venue": "arXiv preprint",
@@ -109,6 +99,16 @@
       "year": 2026,
       "arxiv": "2611.31703",
       "url": "https://arxiv.org/abs/2611.31703",
+      "type": "preprint"
+    },
+    {
+      "title": "BEARING: Who Is Talking to Whom? Grounding Acoustic Direction in Vision for Online Multi-Party Conversation",
+      "authors": "N. Lobandi, L. Chileshe, M. M. Hosseini, M. H. Mahoor",
+      "venue": "arXiv preprint",
+      "logo": "/logos/arxiv.png",
+      "year": 2026,
+      "arxiv": "2611.31735",
+      "url": "https://arxiv.org/abs/2611.31735",
       "type": "preprint"
     },
     {
@@ -380,6 +380,37 @@
       { "text": "XGBoost",                      "tier": "supporting", "weight": 2  }
     ],
     "milestones": [
+      {
+        "date": "2026-11",
+        "type": "publication",
+        "title": "Two first-author papers on arXiv",
+        "tldr": "Released two papers from my PhD work: E-Waste-Bench, a 328K-image benchmark for triaging retired data-center hardware, and BEARING, which uses the direction a robot hears a voice from to tell who is talking to whom.",
+        "description": "E-Waste-Bench: A Large-Scale Benchmark for Visual Triage of Data-Center Hardware. Retired data-center hardware can often be refurbished or resold, but triage means telling near-identical parts apart, judging their condition and reading the printed part number. Nine public e-waste collections cover mostly consumer devices and are full of duplicates. Starting from more than 1.5 million scraped images, E-Waste-Bench provides 328K photographs labeled for 24 classes, granularity, condition and printed text, collected with a recipe-based crawler and a vision-language-model agent.\n\nBEARING: Who Is Talking to Whom? Grounding Acoustic Direction in Vision for Online Multi-Party Conversation. A microphone array beside the camera measures the direction a voice comes from, and a calibration learned without labels places that direction in the camera image. The registered direction then acts as a visual prompt for a vision-language model, as an input fused with visual active-speaker detection, and as a reward that can be checked, so the system decides online who is speaking and who is being addressed.",
+        "links": [
+          {
+            "label": "E-Waste-Bench on arXiv",
+            "url": "https://arxiv.org/abs/2611.31703"
+          },
+          {
+            "label": "BEARING on arXiv",
+            "url": "https://arxiv.org/abs/2611.31735"
+          }
+        ],
+        "figures": [
+          {
+            "src": "/phd/ewaste_bench_fig1.jpg",
+            "caption": "E-Waste-Bench, Figure 1: what the benchmark adds to public e-waste data.",
+            "width": 1572,
+            "height": 596
+          },
+          {
+            "src": "/phd/bearing_fig1.jpg",
+            "caption": "BEARING, Figure 1: sound tells us where; the camera tells us who.",
+            "width": 1568,
+            "height": 588
+          }
+        ]
+      },
       {
         "date": "2026-06",
         "type": "award",

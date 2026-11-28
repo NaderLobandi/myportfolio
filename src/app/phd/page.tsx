@@ -42,6 +42,11 @@ function wordStyle(text: string, weight: number, tier: string): React.CSSPropert
   }
 }
 
+/** Optional extras on a milestone: several labelled links, and wide figures
+ *  (paper figures) shown full width at their own aspect ratio. */
+type EntryLink = { label: string; url: string }
+type EntryFigure = { src: string; caption: string; width: number; height: number }
+
 type Paper = { title: string; authors: string; venue: string; url: string; added: string; myTake: string }
 
 // ── page ───────────────────────────────────────────────────────────────────
@@ -106,6 +111,8 @@ export default function PhDJourneyPage() {
                 const entryLink  = 'link'         in m ? m.link         : ''
                 const location   = 'location'     in m ? (m as { location: string }).location : ''
                 const photoSrc   = hasPhoto ? (m as { photo: string }).photo : ''
+                const links      = 'links'   in m ? (m as { links: EntryLink[] }).links : []
+                const figures    = 'figures' in m ? (m as { figures: EntryFigure[] }).figures : []
                 const paragraphs = m.description.split('\n\n')
                 const tldr       = 'tldr' in m ? (m as { tldr: string }).tldr : ''
                 const fullText   = paragraphs.map((para, p) => (
@@ -172,6 +179,51 @@ export default function PhDJourneyPage() {
                         >
                           View project ↗
                         </a>
+                      )}
+
+                      {links.length > 0 && (
+                        <div className="flex flex-wrap gap-x-5 gap-y-1 mt-3">
+                          {links.map((l) => (
+                            <a
+                              key={l.url}
+                              href={l.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hi transition-colors"
+                            >
+                              {l.label} ↗
+                            </a>
+                          ))}
+                        </div>
+                      )}
+
+                      {figures.length > 0 && (
+                        <div className="mt-5 space-y-5">
+                          {figures.map((f) => (
+                            <figure key={f.src}>
+                              <button
+                                onClick={() => setLightbox({ src: f.src, alt: f.caption })}
+                                className="group relative block w-full overflow-hidden rounded-lg bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+                                aria-label={`View full size: ${f.caption}`}
+                              >
+                                <Image
+                                  src={f.src}
+                                  alt={f.caption}
+                                  width={f.width}
+                                  height={f.height}
+                                  sizes="(max-width: 768px) 100vw, 840px"
+                                  className="h-auto w-full"
+                                />
+                                <span className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/30 transition-colors duration-200">
+                                  <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-black/70 text-white text-xs px-3 py-1.5 rounded-full">
+                                    View full size
+                                  </span>
+                                </span>
+                              </button>
+                              <figcaption className="mt-2 text-fg/55 text-xs leading-relaxed">{f.caption}</figcaption>
+                            </figure>
+                          ))}
+                        </div>
                       )}
 
                       {hasPhoto && (

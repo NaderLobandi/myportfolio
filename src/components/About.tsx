@@ -51,7 +51,7 @@ const links = [
   {
     href: (c: typeof content) => c.hero.contact.scholar,
     label: 'Google Scholar',
-    sub: '6 papers, 2 of them preprints',
+    sub: '6 publications',
     icon: <ScholarIcon />,
     color: '#4285f4',
   },
