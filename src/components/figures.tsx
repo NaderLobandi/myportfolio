@@ -68,53 +68,6 @@ function Brackets({ x, y, w, h, len = 18 }: { x: number; y: number; w: number; h
   return <path d={d} fill="none" stroke={ACCENT} strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
 }
 
-// ── E-waste benchmark dataset: the dataset itself, as a wall of images ──────
-
-export function EwasteDatasetFigure() {
-  const COLS = 20, ROWS = 12, PITCH = 32, SIZE = 26
-  const tiles = []
-  for (let i = 0; i < COLS * ROWS; i++) {
-    const hot = noise(i + 500) > 0.87
-    tiles.push(
-      <rect
-        key={i}
-        x={(i % COLS) * PITCH + 3}
-        y={Math.floor(i / COLS) * PITCH - 9}
-        width={SIZE}
-        height={SIZE}
-        rx={5}
-        fill={hot ? ACCENT : '#fff'}
-        fillOpacity={r1(hot ? 0.3 + noise(i) * 0.5 : 0.04 + noise(i) * 0.1)}
-      />,
-    )
-  }
-  return (
-    <Canvas id="ewd" glow={[0.8, 0.1]} label="A wall of image tiles standing for more than 1.5 million scraped images, with one hardware part picked out by a detection box">
-      <defs>
-        <linearGradient id="ewd-fade" x1="0" y1="1" x2="0.75" y2="0.1">
-          <stop offset="0" stopColor={BG} stopOpacity={0.97} />
-          <stop offset="0.55" stopColor={BG} stopOpacity={0.6} />
-          <stop offset="1" stopColor={BG} stopOpacity={0} />
-        </linearGradient>
-      </defs>
-      {tiles}
-      <rect width={W} height={H} fill="url(#ewd-fade)" />
-
-      {/* one image pulled out of the wall: a memory module, detected */}
-      <rect x={404} y={74} width={164} height={164} rx={14} fill={PANEL} stroke={LINE} strokeWidth={1.5} />
-      <rect x={424} y={130} width={124} height={48} rx={4} fill="#2a2a2f" stroke="#52525b" />
-      {[0, 1, 2, 3].map((k) => <rect key={k} x={433 + k * 28} y={138} width={20} height={22} rx={2} fill="#0c0c0e" stroke="#52525b" />)}
-      {Array.from({ length: 15 }, (_, k) => <rect key={k} x={429 + k * 7.7} y={166} width={4.5} height={12} fill={ACCENT} fillOpacity={0.85} />)}
-      <Brackets x={392} y={62} w={188} h={188} len={22} />
-      <rect x={392} y={30} width={86} height={24} rx={6} fill={ACCENT} />
-      <Label x={435} y={47} size={15} anchor="middle" fill={BG} weight={700}>e-waste</Label>
-
-      <Label x={36} y={292} size={66} fill={INK} weight={700}>1.5M+</Label>
-      <Label x={39} y={324} size={18}>images collected by scraping agents</Label>
-    </Canvas>
-  )
-}
-
 // ── Speech synthesis via search: the cloned voice converging on the target ──
 
 export function SpeechSearchFigure() {
@@ -154,64 +107,6 @@ export function SpeechSearchFigure() {
   )
 }
 
-// ── Embodied multiparty AI: the robot's view of a group conversation ────────
-
-function Bust({ x, y, tone }: { x: number; y: number; tone: 'idle' | 'speaking' | 'addressed' }) {
-  const stroke = tone === 'speaking' ? ACCENT : tone === 'addressed' ? INK : '#52525b'
-  const fill = tone === 'speaking' ? '#3a2112' : '#232327'
-  return (
-    <g fill={fill} stroke={stroke} strokeWidth={2.5}>
-      <path d={`M${x - 42} ${y + 74} q0 -40 42 -40 q42 0 42 40 z`} strokeLinejoin="round" />
-      <circle cx={x} cy={y} r={25} />
-    </g>
-  )
-}
-
-export function MultipartyFigure() {
-  // unit vector from the speaker toward the robot, for the sound arcs
-  const speaker = { x: 500, y: 112 }
-  const robot = { x: 320, y: 302 }
-  const angle = (Math.atan2(robot.y - speaker.y, robot.x - speaker.x) * 180) / Math.PI
-  return (
-    <Canvas id="mpa" glow={[0.5, 1]} label="A social robot with a microphone array and camera faces three people; sound direction picks out who is speaking and a gaze line shows who is being addressed">
-      {/* camera field of view */}
-      <path d={`M${robot.x} ${robot.y} L-10 -20 H650 Z`} fill="#fff" fillOpacity={0.035} />
-      <path d={`M${robot.x} ${robot.y} L-10 -20 M${robot.x} ${robot.y} L650 -20`} stroke="#fff" strokeOpacity={0.12} strokeDasharray="4 6" />
-
-      {/* direction of arrival: robot to speaker */}
-      <path d={`M${robot.x} ${robot.y} L${speaker.x - 90} ${speaker.y + 99}`} stroke={ACCENT} strokeWidth={2} strokeOpacity={0.7} strokeDasharray="2 7" strokeLinecap="round" />
-
-      <Bust x={140} y={112} tone="addressed" />
-      <Bust x={320} y={86} tone="idle" />
-      <Bust x={speaker.x} y={speaker.y} tone="speaking" />
-
-      {/* sound leaving the speaker, toward the robot */}
-      <g transform={`translate(${speaker.x} ${speaker.y + 8}) rotate(${r1(angle)})`} fill="none" stroke={ACCENT} strokeWidth={3} strokeLinecap="round">
-        {[76, 94, 112].map((r, k) => (
-          <path key={r} d={`M${r1(r * 0.97)} ${r1(-r * 0.242)} A${r} ${r} 0 0 1 ${r1(r * 0.97)} ${r1(r * 0.242)}`} strokeOpacity={0.95 - k * 0.28} />
-        ))}
-      </g>
-
-      {/* who is being spoken to */}
-      <path d="M472 96 Q320 -34 172 92" fill="none" stroke={INK} strokeOpacity={0.75} strokeWidth={2} strokeDasharray="6 6" markerEnd="url(#mpa-arrow)" />
-
-      <rect x={452} y={200} width={96} height={28} rx={14} fill={ACCENT} />
-      <Label x={500} y={219} size={15} anchor="middle" fill={BG} weight={700}>speaking</Label>
-      <rect x={90} y={200} width={100} height={28} rx={14} fill="none" stroke={INK} strokeOpacity={0.7} strokeWidth={1.5} />
-      <Label x={140} y={219} size={15} anchor="middle" fill={INK}>addressed</Label>
-
-      {/* the robot: mic ring around a camera */}
-      <circle cx={robot.x} cy={robot.y} r={36} fill={PANEL} stroke="#52525b" strokeWidth={2.5} />
-      {Array.from({ length: 6 }, (_, k) => {
-        const a = (k * Math.PI) / 3 + Math.PI / 6
-        return <circle key={k} cx={r1(robot.x + Math.cos(a) * 24)} cy={r1(robot.y + Math.sin(a) * 24)} r={4} fill={ACCENT} />
-      })}
-      <circle cx={robot.x} cy={robot.y} r={9} fill={BG} stroke={MUTED} strokeWidth={2} />
-      <Label x={372} y={322} size={15}>robot: mic array + camera</Label>
-    </Canvas>
-  )
-}
-
 // ── Real output from the project, framed in a window ───────────────────────
 
 function ShotFigure({ id, href, w, h, label, glow }: {
@@ -238,6 +133,18 @@ function ShotFigure({ id, href, w, h, label, glow }: {
       <rect x={x} y={y} width={iw} height={ih + BAR} rx={12} fill="none" stroke="#fff" strokeOpacity={0.16} />
     </Canvas>
   )
+}
+
+/** E-Waste-Bench, Figure 11: the triage cell the benchmark is built for. */
+export function EwasteBenchFigure() {
+  return <ShotFigure id="ewb" href="/projects/ewaste-bench-cell.jpg" w={1600} h={646} glow={[0.8, 0.1]}
+    label="E-Waste-Bench figure: a triage cell where an overhead camera images parts on a conveyor, a model trained on E-Waste-Bench labels them, and robot arms sort them into reuse, repair and recover bins" />
+}
+
+/** BEARING, Figure 1a: the microphone array's sound direction drawn into the camera view. */
+export function BearingFigure() {
+  return <ShotFigure id="brg" href="/projects/bearing-scene.jpg" w={616} h={508} glow={[0.2, 0.9]}
+    label="BEARING figure: a meeting room where the microphone array's sound direction points to the speaker, B, who is talking to C; faces are blurred" />
 }
 
 export function JobScoutFigure() {
@@ -362,9 +269,9 @@ export function ForecastFigure() {
 }
 
 export const FIGURES: Record<string, () => React.JSX.Element> = {
-  'ewaste-dataset': EwasteDatasetFigure,
+  'ewaste-bench': EwasteBenchFigure,
   'speech-search': SpeechSearchFigure,
-  'multiparty': MultipartyFigure,
+  'bearing': BearingFigure,
   'jobscout': JobScoutFigure,
   'securefaceid': SecureFaceIdFigure,
   'ewaste-scan': EwasteScanFigure,

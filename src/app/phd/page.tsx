@@ -42,10 +42,12 @@ function wordStyle(text: string, weight: number, tier: string): React.CSSPropert
   }
 }
 
-/** Optional extras on a milestone: several labelled links, and wide figures
- *  (paper figures) shown full width at their own aspect ratio. */
-type EntryLink = { label: string; url: string }
-type EntryFigure = { src: string; caption: string; width: number; height: number }
+/** Optional wide figures on a milestone (e.g. paper figures), shown full width
+ *  at their own aspect ratio. `url` puts a titled link above the figure. */
+type EntryFigure = {
+  src: string; caption: string; width: number; height: number
+  url?: string; linkLabel?: string
+}
 
 type Paper = { title: string; authors: string; venue: string; url: string; added: string; myTake: string }
 
@@ -111,7 +113,6 @@ export default function PhDJourneyPage() {
                 const entryLink  = 'link'         in m ? m.link         : ''
                 const location   = 'location'     in m ? (m as { location: string }).location : ''
                 const photoSrc   = hasPhoto ? (m as { photo: string }).photo : ''
-                const links      = 'links'   in m ? (m as { links: EntryLink[] }).links : []
                 const figures    = 'figures' in m ? (m as { figures: EntryFigure[] }).figures : []
                 const paragraphs = m.description.split('\n\n')
                 const tldr       = 'tldr' in m ? (m as { tldr: string }).tldr : ''
@@ -181,26 +182,20 @@ export default function PhDJourneyPage() {
                         </a>
                       )}
 
-                      {links.length > 0 && (
-                        <div className="flex flex-wrap gap-x-5 gap-y-1 mt-3">
-                          {links.map((l) => (
-                            <a
-                              key={l.url}
-                              href={l.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hi transition-colors"
-                            >
-                              {l.label} ↗
-                            </a>
-                          ))}
-                        </div>
-                      )}
-
                       {figures.length > 0 && (
-                        <div className="mt-5 space-y-5">
+                        <div className="mt-5 space-y-6">
                           {figures.map((f) => (
                             <figure key={f.src}>
+                              {f.url && (
+                                <a
+                                  href={f.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="mb-2.5 inline-block text-sm font-medium leading-snug text-accent hover:text-accent-hi transition-colors"
+                                >
+                                  {f.linkLabel ?? f.url} ↗
+                                </a>
+                              )}
                               <button
                                 onClick={() => setLightbox({ src: f.src, alt: f.caption })}
                                 className="group relative block w-full overflow-hidden rounded-lg bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
