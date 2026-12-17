@@ -111,8 +111,12 @@ export default function PhDJourneyPage() {
                 const caption2   = 'photoCaption2' in m ? (m as any).photoCaption2 : ''
                 const advisorUrl = 'advisorUrl'   in m ? m.advisorUrl   : ''
                 const entryLink  = 'link'         in m ? m.link         : ''
+                const linkLabel  = 'linkLabel'    in m ? (m as { linkLabel: string }).linkLabel : 'View project'
                 const location   = 'location'     in m ? (m as { location: string }).location : ''
                 const photoSrc   = hasPhoto ? (m as { photo: string }).photo : ''
+                // First photo is shown whole by default (posters, certificates);
+                // "photoFit": "cover" fills its frame like the second photo.
+                const firstCover = 'photoFit' in m && (m as { photoFit: string }).photoFit === 'cover'
                 const figures    = 'figures' in m ? (m as { figures: EntryFigure[] }).figures : []
                 const paragraphs = m.description.split('\n\n')
                 const tldr       = 'tldr' in m ? (m as { tldr: string }).tldr : ''
@@ -178,7 +182,7 @@ export default function PhDJourneyPage() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 mt-3 text-xs font-medium text-accent/70 hover:text-accent transition-colors"
                         >
-                          View project ↗
+                          {linkLabel} ↗
                         </a>
                       )}
 
@@ -222,9 +226,9 @@ export default function PhDJourneyPage() {
                       )}
 
                       {hasPhoto && (
-                        <div className={`mt-4 ${hasPhoto2 ? 'grid grid-cols-2 gap-3' : ''}`}>
+                        <div className={`mt-4 ${hasPhoto2 ? 'grid grid-cols-1 sm:grid-cols-2 gap-3' : ''}`}>
                           {[
-                            { src: photoSrc,  cap: caption,  cover: false },
+                            { src: photoSrc,  cap: caption,  cover: firstCover },
                             ...(hasPhoto2 ? [{ src: photo2Src, cap: caption2, cover: true }] : []),
                           ].map(({ src, cap, cover }) => (
                             <button
@@ -233,7 +237,7 @@ export default function PhDJourneyPage() {
                               className="group relative rounded-lg overflow-hidden w-full block focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
                               aria-label="View full image"
                             >
-                              <div className={`relative w-full h-64 ${cover ? '' : 'bg-overlay'}`}>
+                              <div className={`relative w-full aspect-[4/3] sm:aspect-auto sm:h-64 ${cover ? '' : 'bg-overlay'}`}>
                                 <Image
                                   src={src}
                                   alt={cap || m.title}

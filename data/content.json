@@ -381,6 +381,21 @@
     ],
     "milestones": [
       {
+        "date": "2026-12",
+        "type": "conference",
+        "title": "Reflections from NeurIPS 2026",
+        "location": "Atlanta, Georgia",
+        "tldr": "Attended NeurIPS 2026 in Atlanta with a NeurIPS Financial Assistance Award. Three directions stood out: physics-aware world models, flow matching beyond images, and long context as the new efficiency bottleneck. I'm bringing home an idea for explaining annotator disagreement in my e-waste benchmark.",
+        "description": "Physics-aware world models: computer vision is moving from 2D perception to world models that double as simulators for robots and agents.\n\nFlow matching: diffusion is everywhere, and flow matching is everybody's favorite. Its paths between noise and data run in both directions, and it now reaches well beyond images into video, speech and robot actions.\n\nLong context: efficiency now means context as much as model size. For LLMs and agents, the bottleneck is long context and the KV cache. We can already store plenty, so I think research is heading toward how a model structures that memory to recall the right information fast. Most of the efficiency work was on LLMs, so quantization and distillation for VLMs are still open to explore.\n\nThe idea I'm taking home is Microsoft Research's CharDis work on explaining annotator disagreement (Automated Hypothesis Discovery for Characterizing Annotation Disagreement, Gupta et al.). I plan to adopt it for my e-waste benchmark, where all annotators are at the same level and there is no senior expert to break ties when labels disagree.\n\nThank you to NeurIPS for the 2026 Financial Assistance Award that made this trip possible. I'm grateful for the new connections and the familiar faces I got to catch up with.",
+        "link": "https://openreview.net/forum?id=8JQ33Ylm3k",
+        "linkLabel": "Read the CharDis paper (Microsoft Research, NeurIPS 2026)",
+        "photo": "/phd/Neurips2026.jpeg",
+        "photoFit": "cover",
+        "photoCaption": "NeurIPS 2026 — Atlanta",
+        "photo2": "/phd/Persians_in_AI.jpeg",
+        "photoCaption2": "NeurIPS 2026 — Persians in AI meetup"
+      },
+      {
         "date": "2026-11",
         "type": "publication",
         "title": "E-Waste-Bench and BEARING, now on arXiv",
