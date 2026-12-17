@@ -6,7 +6,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/dashboard", "/api/", "/login"],
+        // /login and /dashboard are crawlable so Google can read their noindex
+        disallow: ["/api/"],
       },
     ],
     sitemap: "https://naderlobandi.com/sitemap.xml",

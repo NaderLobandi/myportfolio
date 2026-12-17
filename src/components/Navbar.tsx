@@ -252,6 +252,7 @@ export default function Navbar({ previews }: { previews: MilestonePreview[] }) {
           )}
           <Link
             href="/login"
+            rel="nofollow"
             className="ml-3 text-fg-subtle/60 hover:text-fg text-xs px-2 py-1.5 transition-colors"
           >
             Login
@@ -329,6 +330,7 @@ export default function Navbar({ previews }: { previews: MilestonePreview[] }) {
           )}
           <Link
             href="/login"
+            rel="nofollow"
             onClick={() => setMenuOpen(false)}
             className="block text-sm py-2.5 text-fg-muted hover:text-fg transition-colors"
           >
