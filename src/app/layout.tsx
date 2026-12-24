@@ -80,8 +80,8 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    site: "@nalo996",
-    creator: "@nalo996",
+    site: "@naderlobandi",
+    creator: "@naderlobandi",
     title: "Nader Lobandi — Computer Science PhD Researcher, University of Denver",
     description:
       "Nader Lobandi is a Computer Science PhD researcher at the University of Denver specializing in computer vision, multimodal models, and embodied AI.",
