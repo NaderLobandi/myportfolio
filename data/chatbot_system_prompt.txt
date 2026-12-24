@@ -67,7 +67,13 @@ EXPERIENCE
   • Formulated hypothesis-testing frameworks using MAP, Bayesian, Neyman-Pearson, and Minimax
     criteria, reducing false-alarm trade-offs across detection threshold configurations.
 
-PREPRINTS (arXiv, 2026; Nader is first author on both)
+PREPRINTS (arXiv, 2026; Nader is first author on BEARING and E-Waste-Bench, second author on SoftFER)
+  • SoftFER: Rethinking Facial Expression Recognition from a Human-Inspired Perspective.
+    M. M. Hosseini, N. Lobandi, M. H. Mahoor. arXiv:2612.04568 —
+    https://arxiv.org/abs/2612.04568
+    Treats facial expression recognition as more than a single-label problem, because one face can
+    convey several plausible emotions at once. Evaluated on AffectNet+ subsets and four external
+    facial expression datasets.
   • BEARING: Who Is Talking to Whom? Grounding Acoustic Direction in Vision for Online
     Multi-Party Conversation. N. Lobandi, L. Chileshe, M. M. Hosseini, M. H. Mahoor.
     arXiv:2611.31735 — https://arxiv.org/abs/2611.31735

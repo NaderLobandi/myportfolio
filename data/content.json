@@ -7,7 +7,7 @@
     "company": "University of Denver",
     "educationLine": "PhD CS, University of Denver · M.S. Data Science, Northeastern · B.S. EE, Sharif",
     "profileImage": "/nader-lobandi.jpg",
-    "pitch": "I build efficient multimodal models that run on real hardware: compression and quantization for on-device inference, embodied perception and speech for social robots. 4+ years shipping production ML, four peer-reviewed publications and two recent arXiv preprints.",
+    "pitch": "I build efficient multimodal models that run on real hardware: compression and quantization for on-device inference, embodied perception and speech for social robots. 4+ years shipping production ML, four peer-reviewed publications and three recent arXiv preprints.",
     "contact": {
       "email": "naderlobandi11@gmail.com",
       "phone": "+1 (747) 270-4363",
@@ -104,6 +104,16 @@
   ],
   "publications": [
     {
+      "title": "SoftFER: Rethinking Facial Expression Recognition from a Human-Inspired Perspective",
+      "authors": "M. M. Hosseini, N. Lobandi, M. H. Mahoor",
+      "venue": "arXiv preprint",
+      "logo": "/logos/arxiv.png",
+      "year": 2026,
+      "arxiv": "2612.04568",
+      "url": "https://arxiv.org/abs/2612.04568",
+      "type": "preprint"
+    },
+    {
       "title": "E-Waste-Bench: A Large-Scale Benchmark for Visual Triage of Data-Center Hardware",
       "authors": "N. Lobandi, M. M. Hosseini, L. Chileshe, M. H. Mahoor",
       "venue": "arXiv preprint",
@@ -129,7 +139,7 @@
       "venue": "IEEE Sensors Letters",
       "logo": "/logos/ieee.svg",
       "year": 2025,
-      "doi": "10.1109/LSENS.2025.10924313",
+      "doi": "10.1109/LSENS.2025.3546084",
       "url": "https://ieeexplore.ieee.org/document/10924313",
       "type": "journal"
     },
@@ -348,7 +358,7 @@
   },
   "meta": {
     "siteTitle": "Nader Lobandi — Computer Science PhD Researcher, University of Denver",
-    "siteDescription": "Portfolio of Nader Lobandi, a PhD researcher at the University of Denver working on multimodal deep learning, computer vision, and efficient on-device models, with 4+ years of production ML experience, 4 peer-reviewed publications and 2 arXiv preprints.",
+    "siteDescription": "Portfolio of Nader Lobandi, a PhD researcher at the University of Denver working on multimodal deep learning, computer vision, and efficient on-device models, with 4+ years of production ML experience, 4 peer-reviewed publications and 3 arXiv preprints.",
     "tagline": "PhD researcher building deep learning systems that ship."
   },
   "phd": {

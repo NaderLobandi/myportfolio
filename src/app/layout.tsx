@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s | Nader Lobandi",
   },
   description:
-    "Nader Lobandi is a Computer Science PhD researcher at the University of Denver specializing in computer vision, multimodal models, and embodied AI. 4+ years industry experience, 4 peer-reviewed publications and 2 arXiv preprints.",
+    "Nader Lobandi is a Computer Science PhD researcher at the University of Denver specializing in computer vision, multimodal models, and embodied AI. 4+ years industry experience, 4 peer-reviewed publications and 3 arXiv preprints.",
   keywords: [
     "Nader Lobandi",
     "naderlobandi",
@@ -125,7 +125,7 @@ const jsonLd = {
       },
       jobTitle: "Computer Science PhD Researcher",
       description:
-        "Nader Lobandi is a Computer Science PhD researcher at the University of Denver specializing in computer vision, multimodal models, and embodied AI. Author of 4 peer-reviewed publications and 2 arXiv preprints.",
+        "Nader Lobandi is a Computer Science PhD researcher at the University of Denver specializing in computer vision, multimodal models, and embodied AI. Author of 4 peer-reviewed publications and 3 arXiv preprints.",
       hasOccupation: [
         { "@type": "Occupation", name: "Machine Learning Engineer" },
         { "@type": "Occupation", name: "PhD Researcher" },
@@ -195,7 +195,7 @@ const jsonLd = {
       url: BASE_URL,
       name: "Nader Lobandi — Computer Science PhD Researcher, University of Denver",
       description:
-        "Nader Lobandi is a Computer Science PhD researcher at the University of Denver specializing in computer vision, multimodal models, and embodied AI. 4 peer-reviewed publications and 2 arXiv preprints.",
+        "Nader Lobandi is a Computer Science PhD researcher at the University of Denver specializing in computer vision, multimodal models, and embodied AI. 4 peer-reviewed publications and 3 arXiv preprints.",
       isPartOf: { "@id": `${BASE_URL}/#website` },
       about: { "@id": `${BASE_URL}/#person` },
       mainEntity: { "@id": `${BASE_URL}/#person` },
