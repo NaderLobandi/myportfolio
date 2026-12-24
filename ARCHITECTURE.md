@@ -192,7 +192,7 @@ myportfolio/
 │   └── chatbot_system_prompt.txt             # persona instructions for the AMA chatbot
 │
 ├── public/
-│   ├── profile.jpg                           # hero profile photo
+│   ├── nader-lobandi.jpg                     # hero profile photo
 │   └── og-image.png                          # social share preview image
 │
 ├── src/

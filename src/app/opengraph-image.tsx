@@ -54,11 +54,11 @@ export default function Image() {
         </div>
 
         <div style={{ color: '#f97316', fontSize: '24px', fontWeight: 500 }}>
-          ML Engineer &amp; PhD Researcher
+          Computer Science PhD Researcher, University of Denver
         </div>
 
         <div style={{ color: 'rgba(237,237,237,0.55)', fontSize: '18px', lineHeight: 1.6 }}>
-          University of Denver · 4+ years production AI/ML · 6 publications
+          4+ years production AI/ML · 7 publications
         </div>
 
         <div style={{ display: 'flex', gap: '10px', marginTop: '6px', flexWrap: 'wrap' }}>

@@ -24,7 +24,7 @@
 .DS_Store
 *.pem
 
-# resume / CV source files (serve public/profile.jpg from public/ instead)
+# resume / CV source files (serve public/nader-lobandi.jpg from public/ instead)
 *.pdf
 # ...except the public CV served at naderlobandi.com/Nader_Lobandi_CV.pdf
 !public/Nader_Lobandi_CV.pdf
