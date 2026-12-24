@@ -182,7 +182,7 @@ const jsonLd = {
         "Personal portfolio and research site of Nader Lobandi, Computer Science PhD Researcher, University of Denver.",
       publisher: { "@id": `${BASE_URL}/#person` },
       inLanguage: "en-US",
-      logo: {
+      image: {
         "@type": "ImageObject",
         url: `${BASE_URL}/website_logo.png`,
         width: 778,
@@ -199,8 +199,8 @@ const jsonLd = {
       isPartOf: { "@id": `${BASE_URL}/#website` },
       about: { "@id": `${BASE_URL}/#person` },
       mainEntity: { "@id": `${BASE_URL}/#person` },
-      dateCreated: "2025-08-01",
-      dateModified: new Date().toISOString().slice(0, 10),
+      dateCreated: "2025-08-01T00:00:00Z",
+      dateModified: new Date().toISOString(),
       inLanguage: "en-US",
       breadcrumb: {
         "@type": "BreadcrumbList",
