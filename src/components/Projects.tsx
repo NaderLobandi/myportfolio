@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import content from '../../data/content.json'
 import SectionHeading from './SectionHeading'
 import ProjectVisual from './ProjectVisual'
@@ -10,7 +11,18 @@ export default function Projects() {
     <section id="projects" className="bg-surface py-12 md:py-16 px-6 scroll-mt-20">
       <div className="max-w-6xl mx-auto">
 
-        <SectionHeading eyebrow="Selected work" title="Projects" />
+        <SectionHeading
+          eyebrow="Selected work"
+          title="Projects"
+          action={
+            <Link
+              href="/game-night"
+              className="text-accent text-sm font-medium whitespace-nowrap hover:text-accent-hi transition-colors"
+            >
+              My iPhone game →
+            </Link>
+          }
+        />
 
         <div className="grid gap-5 sm:grid-cols-2">
           {projects.map((project, i) => (
