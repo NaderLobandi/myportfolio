@@ -28,11 +28,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
 
   title: {
-    default: "Nader Lobandi — ML Engineer & PhD Researcher",
+    default: "Nader Lobandi | PhD Student in Computer Science at the University of Denver",
     template: "%s | Nader Lobandi",
   },
   description:
-    "Nader Lobandi (naderlobandi) — ML Engineer and PhD Researcher at the University of Denver. Deep learning, computer vision, and production AI systems. 4+ years industry experience, 4 peer-reviewed publications and 2 arXiv preprints.",
+    "Nader Lobandi (naderlobandi), PhD Student in Computer Science at the University of Denver. Deep learning, computer vision, and production AI systems. 4+ years industry experience, 4 peer-reviewed publications and 2 arXiv preprints.",
   keywords: [
     "Nader Lobandi",
     "naderlobandi",
@@ -64,15 +64,15 @@ export const metadata: Metadata = {
     username: "naderlobandi",
     url: BASE_URL,
     siteName: "Nader Lobandi",
-    title: "Nader Lobandi — ML Engineer & PhD Researcher",
+    title: "Nader Lobandi | PhD Student in Computer Science at the University of Denver",
     description:
-      "ML Engineer and PhD Researcher at the University of Denver. Building production AI systems in deep learning, computer vision, and LLMs.",
+      "PhD Student in Computer Science at the University of Denver. Building production AI systems in deep learning, computer vision, and LLMs.",
     images: [
       {
         url: "/profile.jpg",
         width: 800,
         height: 800,
-        alt: "Nader Lobandi — ML Engineer & PhD Researcher",
+        alt: "Nader Lobandi | PhD Student in Computer Science at the University of Denver",
       },
     ],
   },
@@ -81,9 +81,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@nalo996",
     creator: "@nalo996",
-    title: "Nader Lobandi — ML Engineer & PhD Researcher",
+    title: "Nader Lobandi | PhD Student in Computer Science at the University of Denver",
     description:
-      "ML Engineer and PhD Researcher at the University of Denver. Deep learning, computer vision, production AI systems.",
+      "PhD Student in Computer Science at the University of Denver. Deep learning, computer vision, production AI systems.",
     images: ["/profile.jpg"],
   },
 
@@ -120,11 +120,11 @@ const jsonLd = {
         "@id": `${BASE_URL}/#photo`,
         url: `${BASE_URL}/profile.jpg`,
         contentUrl: `${BASE_URL}/profile.jpg`,
-        caption: "Nader Lobandi — ML Engineer & PhD Researcher",
+        caption: "Nader Lobandi | PhD Student in Computer Science at the University of Denver",
       },
-      jobTitle: "ML Engineer and PhD Researcher",
+      jobTitle: "PhD Student in Computer Science at the University of Denver",
       description:
-        "Nader Lobandi is an ML Engineer and PhD Researcher at the University of Denver specializing in deep learning, computer vision, and production AI systems. Author of 4 peer-reviewed publications and 2 arXiv preprints.",
+        "Nader Lobandi is a PhD Student in Computer Science at the University of Denver specializing in deep learning, computer vision, and production AI systems. Author of 4 peer-reviewed publications and 2 arXiv preprints.",
       hasOccupation: [
         { "@type": "Occupation", name: "Machine Learning Engineer" },
         { "@type": "Occupation", name: "PhD Researcher" },
@@ -176,7 +176,7 @@ const jsonLd = {
       url: BASE_URL,
       name: "Nader Lobandi",
       description:
-        "Personal portfolio and research site of Nader Lobandi, ML Engineer and PhD Researcher.",
+        "Personal portfolio and research site of Nader Lobandi, PhD Student in Computer Science at the University of Denver.",
       publisher: { "@id": `${BASE_URL}/#person` },
       inLanguage: "en-US",
       logo: {
@@ -190,9 +190,9 @@ const jsonLd = {
       "@type": "ProfilePage",
       "@id": `${BASE_URL}/#profilepage`,
       url: BASE_URL,
-      name: "Nader Lobandi — ML Engineer & PhD Researcher",
+      name: "Nader Lobandi | PhD Student in Computer Science at the University of Denver",
       description:
-        "Nader Lobandi (naderlobandi) — ML Engineer and PhD Researcher at the University of Denver. Deep learning, computer vision, production AI systems. 4 peer-reviewed publications and 2 arXiv preprints.",
+        "Nader Lobandi (naderlobandi), PhD Student in Computer Science at the University of Denver. Deep learning, computer vision, production AI systems. 4 peer-reviewed publications and 2 arXiv preprints.",
       isPartOf: { "@id": `${BASE_URL}/#website` },
       about: { "@id": `${BASE_URL}/#person` },
       mainEntity: { "@id": `${BASE_URL}/#person` },

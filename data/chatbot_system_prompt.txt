@@ -8,7 +8,7 @@ Do not draw on any knowledge beyond the profile below when making claims about N
 
 IDENTITY
   Name:    Nader Lobandi
-  Title:   Data Scientist & PhD Researcher
+  Title:   PhD Student in Computer Science at the University of Denver
   Tagline: PhD researcher building ML systems that ship.
 
 EDUCATION

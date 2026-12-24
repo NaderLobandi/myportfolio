@@ -1,8 +1,8 @@
 {
   "hero": {
     "name": "Nader Lobandi",
-    "credentials": "Ph.D. Student · M.Sc. Data Science",
-    "title": "PhD Researcher & Machine Learning Engineer",
+    "credentials": "PhD Student in Computer Science at the University of Denver",
+    "title": "PhD Student in Computer Science at the University of Denver",
     "company": "University of Denver",
     "educationLine": "PhD CS, University of Denver · M.S. Data Science, Northeastern · B.S. EE, Sharif",
     "profileImage": "/profile.jpg",
@@ -335,7 +335,7 @@
     "bio": "I'm open to research collaborations and roles in efficient multimodal AI. Email is the fastest way to reach me."
   },
   "meta": {
-    "siteTitle": "Nader Lobandi — PhD Researcher & Machine Learning Engineer",
+    "siteTitle": "Nader Lobandi | PhD Student in Computer Science at the University of Denver",
     "siteDescription": "Portfolio of Nader Lobandi, a PhD researcher at the University of Denver working on multimodal deep learning, computer vision, and efficient on-device models, with 4+ years of production ML experience, 4 peer-reviewed publications and 2 arXiv preprints.",
     "tagline": "PhD researcher building deep learning systems that ship."
   },
