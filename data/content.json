@@ -1,11 +1,12 @@
 {
   "hero": {
     "name": "Nader Lobandi",
-    "credentials": "PhD Student in Computer Science at the University of Denver",
-    "title": "PhD Student in Computer Science at the University of Denver",
+    "credentials": "Computer Science PhD Researcher, University of Denver",
+    "bio": "Nader Lobandi is a Computer Science PhD researcher at the University of Denver specializing in computer vision, multimodal models, and embodied AI.",
+    "title": "Computer Science PhD Researcher, University of Denver",
     "company": "University of Denver",
     "educationLine": "PhD CS, University of Denver · M.S. Data Science, Northeastern · B.S. EE, Sharif",
-    "profileImage": "/profile.jpg",
+    "profileImage": "/nader-lobandi.jpg",
     "pitch": "I build efficient multimodal models that run on real hardware: compression and quantization for on-device inference, embodied perception and speech for social robots. 4+ years shipping production ML, four peer-reviewed publications and two recent arXiv preprints.",
     "contact": {
       "email": "naderlobandi11@gmail.com",
@@ -16,6 +17,17 @@
       "cv": "/Nader_Lobandi_CV.pdf"
     }
   },
+  "profiles": [
+    { "label": "Google Scholar", "url": "https://scholar.google.com/citations?user=YZKf2ngAAAAJ" },
+    { "label": "ORCID", "url": "https://orcid.org/0009-0002-3485-7160" },
+    { "label": "OpenReview", "url": "https://openreview.net/profile?id=~Nader_Lobandi1" },
+    { "label": "ResearchGate", "url": "https://www.researchgate.net/profile/Nader-Lobandi" },
+    { "label": "Semantic Scholar", "url": "https://www.semanticscholar.org/author/2173346696" },
+    { "label": "GitHub", "url": "https://github.com/NaderLobandi" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/naderlobandi" },
+    { "label": "X", "url": "https://x.com/nalo996" },
+    { "label": "Wikidata", "url": "https://www.wikidata.org/wiki/Q140316061" }
+  ],
   "experience": [
     {
       "company": "University of Denver, Ritchie School of Engineering & Computer Science",
@@ -335,7 +347,7 @@
     "bio": "I'm open to research collaborations and roles in efficient multimodal AI. Email is the fastest way to reach me."
   },
   "meta": {
-    "siteTitle": "Nader Lobandi | PhD Student in Computer Science at the University of Denver",
+    "siteTitle": "Nader Lobandi — Computer Science PhD Researcher, University of Denver",
     "siteDescription": "Portfolio of Nader Lobandi, a PhD researcher at the University of Denver working on multimodal deep learning, computer vision, and efficient on-device models, with 4+ years of production ML experience, 4 peer-reviewed publications and 2 arXiv preprints.",
     "tagline": "PhD researcher building deep learning systems that ship."
   },

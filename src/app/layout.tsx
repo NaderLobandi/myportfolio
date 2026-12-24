@@ -9,6 +9,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import ChatAssistant from "@/components/ChatAssistantLazy";
 import RevealObserver from "@/components/RevealObserver";
 import { latestMilestones } from "@/lib/milestones";
+import content from "../../data/content.json";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,11 +29,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
 
   title: {
-    default: "Nader Lobandi | PhD Student in Computer Science at the University of Denver",
+    default: "Nader Lobandi — Computer Science PhD Researcher, University of Denver",
     template: "%s | Nader Lobandi",
   },
   description:
-    "Nader Lobandi (naderlobandi), PhD Student in Computer Science at the University of Denver. Deep learning, computer vision, and production AI systems. 4+ years industry experience, 4 peer-reviewed publications and 2 arXiv preprints.",
+    "Nader Lobandi is a Computer Science PhD researcher at the University of Denver specializing in computer vision, multimodal models, and embodied AI. 4+ years industry experience, 4 peer-reviewed publications and 2 arXiv preprints.",
   keywords: [
     "Nader Lobandi",
     "naderlobandi",
@@ -64,15 +65,15 @@ export const metadata: Metadata = {
     username: "naderlobandi",
     url: BASE_URL,
     siteName: "Nader Lobandi",
-    title: "Nader Lobandi | PhD Student in Computer Science at the University of Denver",
+    title: "Nader Lobandi — Computer Science PhD Researcher, University of Denver",
     description:
-      "PhD Student in Computer Science at the University of Denver. Building production AI systems in deep learning, computer vision, and LLMs.",
+      "Nader Lobandi is a Computer Science PhD researcher at the University of Denver specializing in computer vision, multimodal models, and embodied AI.",
     images: [
       {
-        url: "/profile.jpg",
-        width: 800,
-        height: 800,
-        alt: "Nader Lobandi | PhD Student in Computer Science at the University of Denver",
+        url: "/nader-lobandi.jpg",
+        width: 400,
+        height: 400,
+        alt: "Nader Lobandi",
       },
     ],
   },
@@ -81,10 +82,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@nalo996",
     creator: "@nalo996",
-    title: "Nader Lobandi | PhD Student in Computer Science at the University of Denver",
+    title: "Nader Lobandi — Computer Science PhD Researcher, University of Denver",
     description:
-      "PhD Student in Computer Science at the University of Denver. Deep learning, computer vision, production AI systems.",
-    images: ["/profile.jpg"],
+      "Nader Lobandi is a Computer Science PhD researcher at the University of Denver specializing in computer vision, multimodal models, and embodied AI.",
+    images: ["/nader-lobandi.jpg"],
   },
 
   robots: {
@@ -118,13 +119,13 @@ const jsonLd = {
       image: {
         "@type": "ImageObject",
         "@id": `${BASE_URL}/#photo`,
-        url: `${BASE_URL}/profile.jpg`,
-        contentUrl: `${BASE_URL}/profile.jpg`,
-        caption: "Nader Lobandi | PhD Student in Computer Science at the University of Denver",
+        url: `${BASE_URL}/nader-lobandi.jpg`,
+        contentUrl: `${BASE_URL}/nader-lobandi.jpg`,
+        caption: "Nader Lobandi",
       },
-      jobTitle: "PhD Student in Computer Science at the University of Denver",
+      jobTitle: "Computer Science PhD Researcher",
       description:
-        "Nader Lobandi is a PhD Student in Computer Science at the University of Denver specializing in deep learning, computer vision, and production AI systems. Author of 4 peer-reviewed publications and 2 arXiv preprints.",
+        "Nader Lobandi is a Computer Science PhD researcher at the University of Denver specializing in computer vision, multimodal models, and embodied AI. Author of 4 peer-reviewed publications and 2 arXiv preprints.",
       hasOccupation: [
         { "@type": "Occupation", name: "Machine Learning Engineer" },
         { "@type": "Occupation", name: "PhD Researcher" },
@@ -133,26 +134,27 @@ const jsonLd = {
         "@type": "EducationalOrganization",
         name: "University of Denver",
         url: "https://www.du.edu",
-        department: "Ritchie School of Engineering & Computer Science",
+        department: {
+          "@type": "Organization",
+          name: "Ritchie School of Engineering & Computer Science",
+        },
       },
       alumniOf: [
         {
           "@type": "EducationalOrganization",
           name: "Northeastern University",
-          department: "Khoury College of Computer Sciences",
+          department: {
+            "@type": "Organization",
+            name: "Khoury College of Computer Sciences",
+          },
         },
         {
           "@type": "EducationalOrganization",
           name: "Sharif University of Technology",
         },
       ],
-      sameAs: [
-        "https://www.linkedin.com/in/naderlobandi",
-        "https://github.com/NaderLobandi",
-        "https://scholar.google.com/citations?user=YZKf2ngAAAAJ&hl=en&oi=ao",
-        "https://twitter.com/nalo996",
-        "https://x.com/nalo996",
-      ],
+      // Same list the footer links to, so the schema and the visible page agree.
+      sameAs: content.profiles.map((p) => p.url),
       email: "naderlobandi11@gmail.com",
       knowsAbout: [
         "Machine Learning",
@@ -166,6 +168,7 @@ const jsonLd = {
         "PyTorch",
         "TensorFlow",
         "Multimodal AI",
+        "Embodied AI",
         "CUDA Programming",
         "GPU Computing",
       ],
@@ -176,7 +179,7 @@ const jsonLd = {
       url: BASE_URL,
       name: "Nader Lobandi",
       description:
-        "Personal portfolio and research site of Nader Lobandi, PhD Student in Computer Science at the University of Denver.",
+        "Personal portfolio and research site of Nader Lobandi, Computer Science PhD Researcher, University of Denver.",
       publisher: { "@id": `${BASE_URL}/#person` },
       inLanguage: "en-US",
       logo: {
@@ -190,9 +193,9 @@ const jsonLd = {
       "@type": "ProfilePage",
       "@id": `${BASE_URL}/#profilepage`,
       url: BASE_URL,
-      name: "Nader Lobandi | PhD Student in Computer Science at the University of Denver",
+      name: "Nader Lobandi — Computer Science PhD Researcher, University of Denver",
       description:
-        "Nader Lobandi (naderlobandi), PhD Student in Computer Science at the University of Denver. Deep learning, computer vision, production AI systems. 4 peer-reviewed publications and 2 arXiv preprints.",
+        "Nader Lobandi is a Computer Science PhD researcher at the University of Denver specializing in computer vision, multimodal models, and embodied AI. 4 peer-reviewed publications and 2 arXiv preprints.",
       isPartOf: { "@id": `${BASE_URL}/#website` },
       about: { "@id": `${BASE_URL}/#person` },
       mainEntity: { "@id": `${BASE_URL}/#person` },
@@ -225,12 +228,14 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-surface">
         <ThemeProvider>
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-          />
           {/* Read here, in a server component, so content.json never reaches
               the browser bundle just for three headlines. */}
           <a href="#main" className="skip-link">

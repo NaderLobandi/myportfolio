@@ -54,7 +54,7 @@ export default function Image() {
         </div>
 
         <div style={{ color: '#f97316', fontSize: '24px', fontWeight: 500 }}>
-          PhD Student in Computer Science at the University of Denver
+          Computer Science PhD Researcher, University of Denver
         </div>
 
         <div style={{ color: 'rgba(237,237,237,0.55)', fontSize: '18px', lineHeight: 1.6 }}>

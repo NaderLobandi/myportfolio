@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
     imageSizes: [64, 128, 256, 384],
     minimumCacheTTL: 31536000,
   },
+  // The headshot's old address, still used by search results and link previews.
+  async redirects() {
+    return [{ source: '/profile.jpg', destination: '/nader-lobandi.jpg', permanent: true }]
+  },
 };
 
 export default nextConfig;

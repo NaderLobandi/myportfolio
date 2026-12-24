@@ -21,6 +21,7 @@ export type HeroProps = {
     profileImage: string
     name: string
     credentials: string
+    bio: string
     educationLine: string
     pitch: string
     contact: { email: string; cv: string }
@@ -99,6 +100,10 @@ export default function Hero({ hero, meta, latest }: HeroProps) {
 
           <p className="enter-up text-fg-subtle text-sm mb-8" style={delay(300)}>
             {hero.educationLine}
+          </p>
+
+          <p className="enter-up text-fg text-base leading-relaxed max-w-[62ch] mb-3" style={delay(340)}>
+            {hero.bio}
           </p>
 
           <p className="enter-up text-fg-muted text-base leading-relaxed max-w-[62ch]" style={delay(380)}>

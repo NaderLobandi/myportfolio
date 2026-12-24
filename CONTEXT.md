@@ -64,7 +64,7 @@ src/
 
 public/
   ChatbotLogo.png               ← chatbot toggle button logo
-  profile.jpg                   ← Nader's profile photo (used in Hero)
+  nader-lobandi.jpg             ← Nader's profile photo (used in Hero)
 ```
 
 ---
