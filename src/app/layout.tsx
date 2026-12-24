@@ -152,6 +152,7 @@ const jsonLd = {
         "https://scholar.google.com/citations?user=YZKf2ngAAAAJ&hl=en&oi=ao",
         "https://twitter.com/nalo996",
         "https://x.com/nalo996",
+        "https://www.wikidata.org/wiki/Q140316061",
       ],
       email: "naderlobandi11@gmail.com",
       knowsAbout: [
